@@ -46,7 +46,7 @@ def registro(request):
         if form.is_valid():
             form.save()
             messages.success(request, 'Cuenta creada. Ya puedes iniciar sesión.')
-            return redirect('catalogo:inicio')
+            return redirect('catalogo:login')
     else:
         form = RegistroForm()
     return render(request, 'catalogo/registro.html', {'form': form})
