@@ -1,7 +1,7 @@
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Producto, Linea, Encargo
-from .forms import EncargoForm
+from .forms import EncargoForm, RegistroForm
 
 
 def inicio(request):
@@ -39,3 +39,14 @@ def comprobante(request, id):
     encargo = get_object_or_404(
         Encargo.objects.select_related('producto'), id=id)
     return render(request, 'catalogo/comprobante.html',{'encargo': encargo})
+
+def registro(request):
+    if request.method == 'POST':
+        form = RegistroForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cuenta creada. Ya puedes iniciar sesión.')
+            return redirect('catalogo:inicio')
+    else:
+        form = RegistroForm()
+    return render(request, 'catalogo/registro.html', {'form': form})
