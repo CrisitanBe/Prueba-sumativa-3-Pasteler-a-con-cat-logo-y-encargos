@@ -9,7 +9,7 @@ from django.contrib.auth.models import User
 class EncargoForm(forms.ModelForm):
     class Meta:
         model = Encargo
-        fields = ['nombre', 'email', 'fecha_retiro', 'cantidad']
+        fields = ['fecha_retiro', 'cantidad']
         widgets = {
             'fecha_retiro': forms.DateInput(attrs={'type': 'date'}),
         }

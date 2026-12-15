@@ -11,6 +11,20 @@
 {% if producto.agotado %}<p><strong>Agotado por hoy</strong></p>{% endif %}
 <h2>Hacer encargo</h2>
 {% if not producto.agotado %}
+  {% if user.is_authenticated %}
+    <h2>Hacer encargo</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for campo in form %}
+        <p>{{ campo.label_tag }} {{ campo }} {{ campo.errors }}</p>
+      {% endfor %}
+      <button type="submit">Encargar</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'catalogo:login' %}?next={{ request.path }}">Inicia sesión</a>
+    o <a href="{% url 'catalogo:registro' %}">crea una cuenta</a> para hacer un encargo.</p>
+  {% endif %}
 {% endif %}
 <form method="post" novalidate>
     {% csrf_token %}

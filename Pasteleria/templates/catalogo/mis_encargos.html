@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Mis encargos</h1>
+<ul>
+{% for e in encargos %}
+  <li>
+    <a href="{% url 'catalogo:comprobante' e.id %}">{{ e.codigo }}</a>
+    · {{ e.producto.nombre }} · {{ e.cantidad }} u.
+    · Retiro: {{ e.fecha_retiro }} · {{ e.total_clp }}
+  </li>
+{% empty %}
+  <li>Todavía no has hecho encargos.</li>
+{% endfor %}
+</ul>
+{% endblock %}

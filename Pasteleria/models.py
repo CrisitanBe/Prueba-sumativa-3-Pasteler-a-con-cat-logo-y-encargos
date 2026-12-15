@@ -1,5 +1,7 @@
 from django.db import models
 from django.templatetags.static import static
+from django.contrib.auth.models import User
+
 
 def formato_clp(valor):
     return f"${valor:,}".replace(",", ".")
@@ -27,6 +29,7 @@ class Producto(models.Model):
     default=False, verbose_name='apto para celíacos')
     stock = models.PositiveIntegerField(default=0)
     disponible = models.BooleanField(default=True)
+    
 
     class Meta:
         ordering = ['nombre']
@@ -46,6 +49,7 @@ class Producto(models.Model):
 
     
 class Encargo(models.Model):
+    cuenta = models.ForeignKey(User, on_delete=models.CASCADE, related_name='encargos',null=True, blank=True)
     producto = models.ForeignKey(
     Producto, on_delete=models.CASCADE, related_name='encargos')
     nombre = models.CharField(max_length=80)

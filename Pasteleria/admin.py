@@ -24,9 +24,10 @@ class ProductoAdmin(admin.ModelAdmin):
 
 @admin.register(Encargo)
 class EncargoAdmin(admin.ModelAdmin):
-    list_display = ('codigo_encargo', 'producto', 'nombre','cantidad', 'fecha_retiro')
+    list_display = ('codigo_encargo', 'producto', 'cuenta', 'nombre',
+                    'cantidad', 'fecha_retiro')
     list_filter = ('producto', 'fecha_retiro')
-    search_fields = ('nombre', 'email')
+    search_fields = ('nombre', 'email', 'cuenta__username')
     list_select_related = ('producto',)
     @admin.display(description='Código', ordering='id')
     def codigo_encargo(self, obj):
