@@ -1,7 +1,10 @@
-Entrega Prueba sumativa 3: Pastelería con catálogo y encargos
+Entrega Prueba sumativa 4: Pastelería con catálogo y encargos
 
-Intrucciones:
-clonar del repositorio
+Enlace railway: https://prueba-sumativa-3-pasteler-a-con-cat-logo-y-productio-91547b38.up.railway.app/
+
+Intrucciones para correr de manera local:
+git clone https://github.com/CrisitanBe/Prueba-sumativa-3-Pasteler-a-con-cat-logo-y-encargos
+cd Prueba-sumativa-3-Pasteler-a-con-cat-logo-y-encargos
 python -m venv venv
 .venv\Scripts\activate 
 pip install -r requiremets.txt
