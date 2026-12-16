@@ -1,6 +1,6 @@
-from rest_framework import mixins, viewsets
-from .models import Linea, Producto
-from .serializers import LineaSerializer, ProductoSerializer
+from rest_framework import mixins, permissions, viewsets
+from .models import Linea, Producto, Encargo
+from .serializers import LineaSerializer, ProductoSerializer, EncargoSerializer
 
 class LineaViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     queryset = Linea.objects.all()
@@ -17,3 +17,28 @@ class ProductoViewSet(mixins.ListModelMixin,mixins.RetrieveModelMixin,viewsets.G
         if buscar:
             productos = productos.filter(nombre__icontains=buscar)
         return productos
+
+class EncargoViewSet(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    mixins.RetrieveModelMixin,
+    viewsets.GenericViewSet,):
+    serializer_class = EncargoSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return (
+            Encargo.objects.filter(cuenta=self.request.user)
+            .select_related("producto")
+        )
+
+    def perform_create(self, serializer):
+        usuario = self.request.user
+        encargo = serializer.save(
+            cuenta=usuario,
+            nombre=usuario.first_name or usuario.username,
+            email=usuario.email,
+        )
+        producto = encargo.producto
+        producto.stock -= encargo.cantidad
+        producto.save()
